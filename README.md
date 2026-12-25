@@ -2,6 +2,39 @@
 
 **A League of Legends roster story, one video and two independently composed covers.**
 
+**[Source license and exclusions](LICENSING.md)** — MIT covers the listed template code, exporter, validators and tests. Stories, artwork, branding, media and upstream packages are excluded. Remotion has separate terms and the locked `@remotion/effects` declares `UNLICENSED`.
+
+## Validate a story before rendering
+
+Use Node.js 24. From the repository root, try the [synthetic relay report](examples/relay.json) with its [source diagram](public/relay.svg). This command runs locally without package installation or a browser.
+
+```
+node setup/nuomi.cjs check examples/relay.json
+```
+
+Expect `{"frames":360,"verified":false,"captions":3}`. The validator checks declared dimensions, box bounds, relative asset paths, timing and caption overlap. It cannot verify the editorial claim, actual source dimensions or the visual result. Invalid stories return code 1 before browser startup.
+
+## Install and render
+
+Review [renderer and asset terms](LICENSING.md) first. From the repository root run the checks below. The first proof may download Chrome Headless Shell.
+
+```
+npm ci --ignore-scripts
+npm run check
+npm test
+npm run proof
+```
+
+The default nine-second story produces two covers and three video frames in `out/Nuomi/checks/`. `npm run build` also runs this proof. For the six-second fixture use `npm run proof -- examples/relay.json`. Use `npm run dev` for Studio.
+
+For full export, install Python 3 with NumPy and put FFmpeg and ffprobe on PATH. The default Python launcher is `py` on Windows and `python3` elsewhere. Set `NUOMI_PYTHON` to a Python executable if needed.
+
+```
+npm run render -- examples/relay.json
+```
+
+Each full export creates a timestamped directory under `out/Nuomi/`. Check the MP4, covers, story and `frame-check.json`. The sample is intentionally silent. A frame-check failure returns a nonzero exit even if the movie was encoded. See the [episode guide](src/Nuomi/GUIDE.md) for the field definitions and export modes.
+
 A mid laner and a jungler play a scrim together. Does that mean they signed? I built the template around the gap between those two claims. One verification flag controls the status badge across the video and both covers, so a thumbnail can't accidentally announce a transfer the script still treats as a rumor.
 
 ![Fictional mid and jungle tryout story with an unconfirmed badge](preview/Nuomi-16x9.png)
@@ -17,20 +50,6 @@ A mid laner and a jungler play a scrim together. Does that mean they signed? I b
 3. [Cover layouts](src/Nuomi/Cover.tsx) use a two-line title at 1600 × 900 and a single line at 1600 × 1200. Each has its own subject placement.
 4. [Source masks](src/Nuomi/Art.tsx) follow the original image coordinates across crops and zooms. I check the source, the enlarged excerpt and both covers before release.
 
-## Render a proof
+## Project notes
 
-Use Node.js 24 and npm. Remotion may download its browser on first run.
-
-```sh
-npm ci
-npm run check
-npm run proof
-```
-
-Look in `out/Nuomi/checks/` for two covers and three video frames. Run `npm run dev` for Studio. The [episode guide](src/Nuomi/GUIDE.md) explains how to substitute cleared assets and run the [frame checks](setup/nuomi-check.py).
-
----
-
-**More from my creator portfolio**
-
-[Mawo Match Insights](https://github.com/1665740435-Mantou/mawo-lol-insights) · [Orbit Desk Lab](https://github.com/1665740435-Mantou/orbit-desk-lab) · [Golden Path](https://github.com/1665740435-Mantou/golden-path) · [Esports Editing Skill](https://github.com/1665740435-Mantou/esports-profile-edit) · [Esports Video Studio](https://github.com/1665740435-Mantou/esports-video-studio)
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Version and roadmap](ROADMAP.md) · [Licensing and attribution](LICENSING.md)

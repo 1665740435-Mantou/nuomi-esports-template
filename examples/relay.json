@@ -1,0 +1,51 @@
+{
+  "section": "Relay desk",
+  "date": "DEMO",
+  "verified": false,
+  "mark": false,
+  "newsCover": true,
+  "cover": [
+    "RELAY",
+    "READY?"
+  ],
+  "deck": "A practice run. No roster yet.",
+  "players": [],
+  "articles": [
+    {
+      "file": "relay.svg",
+      "width": 1000,
+      "height": 760,
+      "credit": "Synthetic relay log",
+      "masks": [],
+      "label": "Five practice handoffs."
+    }
+  ],
+  "voice": "",
+  "trim": 0,
+  "duration": 6,
+  "newsAt": 2,
+  "recapAt": 4,
+  "captions": [
+    {
+      "text": "Two rounds of practice.",
+      "startMs": 150,
+      "endMs": 1880,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "Three handoffs, then five.",
+      "startMs": 2380,
+      "endMs": 3800,
+      "timestampMs": null,
+      "confidence": null
+    },
+    {
+      "text": "The final roster is still open.",
+      "startMs": 4360,
+      "endMs": 5850,
+      "timestampMs": null,
+      "confidence": null
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760">
+  <rect width="1000" height="760" fill="#f5f4ee"/>
+  <g font-family="sans-serif" fill="#152740" font-weight="bold">
+    <text x="64" y="104" font-size="36" letter-spacing="4">RELAY LOG / SIMULATION</text>
+    <text x="64" y="245" font-size="86">Practice only</text>
+    <text x="64" y="363" font-size="38">Handoffs recorded per round</text>
+    <path fill="#006e74" d="M64 420h420v74H64zM64 534h700v74H64z"/>
+    <text x="514" y="475" font-size="48">3</text>
+    <text x="794" y="589" font-size="48">5</text>
+    <text x="64" y="705" font-size="36">Final roster still open</text>
+  </g>
+</svg>

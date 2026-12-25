@@ -2,7 +2,7 @@
 
 **A League of Legends roster story, one video and two independently composed covers.**
 
-**Limited license.** MIT covers only the [listed source files](LICENSING.md). Earlier code, dependencies, media and branding are outside this grant.
+**[Source license and exclusions](LICENSING.md)** — MIT covers the listed template code, exporter, validators and tests. Stories, artwork, branding, media and upstream packages are excluded. Remotion has separate terms and the locked `@remotion/effects` declares `UNLICENSED`.
 
 ## Validate a story before rendering
 

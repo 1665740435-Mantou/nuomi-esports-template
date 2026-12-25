@@ -1,16 +1,21 @@
 // Build once, render separate covers and keep each export in its own folder.
-const {bundle}=require('@remotion/bundler');
-const {openBrowser, getCompositions, renderMedia, renderStill}=require('@remotion/renderer');
+const {validate}=require('./validate.cjs');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const config=process.argv[3]?path.resolve(process.argv[3]):null;
-const inputProps=config?{s:JSON.parse(fs.readFileSync(config,'utf8').replace(/^\uFEFF/,''))}:{};
-process.chdir(root);
 const mode=process.argv[2]??'all';
-if(!['all','proof','stills','movie'].includes(mode))throw Error('Choose all, proof, stills or movie');
-const dir=path.join(root,'out','Nuomi',mode==='proof'?'checks':new Date().toISOString().replace(/[:.]/g,'-'));
-fs.mkdirSync(dir,{recursive:true});
 async function main(){
+  if(!['check','all','proof','stills','movie'].includes(mode))throw Error('Choose check, all, proof, stills or movie');
+  const s=process.argv[3]
+    ? JSON.parse(fs.readFileSync(path.resolve(process.argv[3]),'utf8').replace(/^\uFEFF/,''))
+    : require('../src/Nuomi/story.ts').story;
+  const report=validate(s,path.join(root,'public'));
+  if(mode==='check'){console.log(JSON.stringify(report));return;}
+  const inputProps={s};
+  const {bundle}=require('@remotion/bundler');
+  const {openBrowser,getCompositions,renderMedia,renderStill}=require('@remotion/renderer');
+  process.chdir(root);
+  const dir=path.join(root,'out','Nuomi',mode==='proof'?'checks':new Date().toISOString().replace(/[:.]/g,'-'));
+  fs.mkdirSync(dir,{recursive:true});
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),'nuomi-bundle-'));
   let browser;
   try{
@@ -18,19 +23,7 @@ async function main(){
     browser=await openBrowser('chrome');
     const env={serveUrl,puppeteerInstance:browser,inputProps};
     const comps=await getCompositions(serveUrl,{puppeteerInstance:browser,inputProps});
-    const s=comps.find(c=>c.id==='Nuomi-News').props.s;
-    if(![1,2].includes(s.articles.length)||s.players.length>2)throw Error('Use one or two sources and up to two players.');
-    if(typeof s.verified!=='boolean')throw Error('Set verified to true or false.');
-    if(!(s.newsAt>0 && s.newsAt+.54<s.recapAt && s.recapAt+.54<s.duration))throw Error('Check the transition times and story duration.');
-    const sources=[...s.articles,...s.players.flatMap(p=>p.photo?[p.photo]:[])];
-    for(const a of sources){
-      if(!Array.isArray(a.masks))throw Error('Provide masks or an empty array.');
-      for(const box of [a.head,a.focus,...a.masks].filter(Boolean)){
-        const [x,y,w,h]=box;
-        if(!(x>=0 && y>=0 && w>0 && h>0 && x+w<=a.width && y+h<=a.height))throw Error('Box outside image '+a.file);
-      }
-      if(!fs.existsSync(path.resolve('public',a.file)))throw Error('Missing asset '+a.file);
-    }
+    if(comps.find(c=>c.id==='Nuomi-News')?.durationInFrames!==report.frames)throw Error('Story length mismatch');
     fs.writeFileSync(path.join(dir,'story.json'),JSON.stringify(s,null,2)+'\n','utf8');
     for(const composition of comps){
       const id=composition.id;
@@ -56,7 +49,7 @@ async function main(){
     console.log(dir);
     if(mode==='all'||mode==='movie'){
       const {spawnSync}=require('node:child_process');
-      const check=spawnSync('py',['setup/nuomi-check.py',path.join(dir,'nuomi-news.mp4')],{encoding:'utf8'});
+      const check=spawnSync(process.env.NUOMI_PYTHON || (process.platform==='win32'?'py':'python3'),['setup/nuomi-check.py',path.join(dir,'nuomi-news.mp4')],{encoding:'utf8'});
       if(check.error)throw check.error;
       if(check.stdout)fs.writeFileSync(path.join(dir,'frame-check.json'),check.stdout,'utf8');
       if(check.status!==0)throw Error('Video exported. Review the frame report. '+(check.stderr||check.stdout));

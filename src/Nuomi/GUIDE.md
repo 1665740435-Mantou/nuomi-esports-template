@@ -1,6 +1,6 @@
 # Prepare a new episode
 
-Run `npm run proof` first. Copy `out/Nuomi/checks/story.json` to a new file before editing it. Keep each episode's assets in a separate folder under `public/`. Use forward slashes in paths relative to that folder's public root.
+Run `npm run proof` to generate the default story. Copy `out/Nuomi/checks/story.json` to a new file before editing it. Keep each episode's assets in a separate folder under `public/`. Use forward slashes in paths relative to that folder's public root.
 
 ## Story fields
 
@@ -23,13 +23,14 @@ Run `npm run proof` first. Copy `out/Nuomi/checks/story.json` to a new file befo
 Run from the repository root. Omit the file argument for the fictional example.
 
 ```sh
+node setup/nuomi.cjs check story.json
 node setup/nuomi.cjs proof story.json
 node setup/nuomi.cjs stills story.json
 node setup/nuomi.cjs movie story.json
 node setup/nuomi.cjs all story.json
 ```
 
-Proofs update the checks folder. Other modes create a timestamped folder under `out/Nuomi/`. Full video checks use the Windows Python launcher, NumPy, FFmpeg and ffprobe. On Windows you can also drop a story file on `render.cmd`.
+Proofs update the checks folder. Other modes create a timestamped folder under `out/Nuomi/`. Full video checks use Python 3 with NumPy, FFmpeg and ffprobe. The exporter calls `py` on Windows or `python3` elsewhere. Set `NUOMI_PYTHON` to an executable path to override detection. On Windows you can also drop a story file on `render.cmd`.
 
 Studio exposes Nuomi-News, Nuomi-4x3 and Nuomi-16x9. For custom Studio input, put the story object under the prop `s`. The command-line exporter takes the story directly.
 

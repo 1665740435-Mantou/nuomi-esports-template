@@ -5,7 +5,10 @@
     "dev": "remotion studio src/Nuomi/render.ts",
     "check": "tsc --noEmit",
     "proof": "node setup/nuomi.cjs proof",
-    "render": "node setup/nuomi.cjs all"
+    "render": "node setup/nuomi.cjs all",
+    "test": "node --test tests/check.test.cjs",
+    "example": "node setup/nuomi.cjs check examples/relay.json",
+    "build": "node setup/nuomi.cjs proof"
   },
   "dependencies": {
     "react": "19.3.1",
